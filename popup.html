@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ChromaShift</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="cs-app">
+
+    <header class="cs-header">
+      <div class="cs-brand">
+        <svg class="cs-logo" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="url(#cs-logo-grad)"/>
+          <path d="M12 4a8 8 0 0 0 0 16 4 4 0 0 0 0-8 4 4 0 0 1 0-8Z" fill="rgba(255,255,255,0.35)"/>
+          <defs>
+            <linearGradient id="cs-logo-grad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8b5cf6"/>
+              <stop offset="1" stop-color="#ec4899"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="cs-title">ChromaShift</span>
+      </div>
+      <label class="cs-switch" title="Global on/off">
+        <input type="checkbox" id="globalToggle" checked />
+        <span class="cs-switch-track"><span class="cs-switch-thumb"></span></span>
+      </label>
+    </header>
+
+    <div class="cs-domain-row">
+      <span class="cs-domain-pill" id="domainPill">—</span>
+      <span class="cs-status-pill" id="statusPill">Active</span>
+    </div>
+
+    <div id="restrictedNotice" class="cs-restricted hidden">
+      This page doesn't allow extensions to change its appearance
+      (browser-internal or Web Store pages are off-limits).
+    </div>
+
+    <div id="controlsWrap" class="cs-controls-wrap">
+      <nav class="cs-tabs" id="modeTabs" role="tablist">
+        <button class="cs-tab" data-mode="off" role="tab" aria-selected="false">Off</button>
+        <button class="cs-tab" data-mode="light" role="tab" aria-selected="false">Light</button>
+        <button class="cs-tab" data-mode="dark" role="tab" aria-selected="false">Dark</button>
+        <button class="cs-tab" data-mode="custom" role="tab" aria-selected="false">Custom</button>
+      </nav>
+
+      <section class="cs-section" id="presetSection">
+        <h3 class="cs-section-title">Presets</h3>
+        <div class="cs-swatch-grid" id="swatchGrid"></div>
+      </section>
+
+      <section class="cs-section">
+        <button class="cs-collapsible-toggle" id="studioToggle" aria-expanded="false" aria-controls="studioPanel">
+          <span>Custom Palette Studio</span>
+          <svg class="cs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="cs-studio hidden" id="studioPanel">
+          <div class="cs-color-grid">
+            <label class="cs-color-field">
+              <span>Background</span>
+              <input type="color" id="colorBg" />
+            </label>
+            <label class="cs-color-field">
+              <span>Surface</span>
+              <input type="color" id="colorSurface" />
+            </label>
+            <label class="cs-color-field">
+              <span>Text</span>
+              <input type="color" id="colorText" />
+            </label>
+            <label class="cs-color-field">
+              <span>Accent</span>
+              <input type="color" id="colorAccent" />
+            </label>
+          </div>
+
+          <div class="cs-slider-group">
+            <label class="cs-slider">
+              <span>Brightness <em id="brightnessVal">100%</em></span>
+              <input type="range" id="brightnessSlider" min="50" max="150" value="100" />
+            </label>
+            <label class="cs-slider">
+              <span>Contrast <em id="contrastVal">100%</em></span>
+              <input type="range" id="contrastSlider" min="50" max="150" value="100" />
+            </label>
+            <label class="cs-slider">
+              <span>Sepia / Warmth <em id="warmthVal">0</em></span>
+              <input type="range" id="warmthSlider" min="-100" max="100" value="0" />
+            </label>
+          </div>
+
+          <div class="cs-studio-actions">
+            <button class="cs-btn cs-btn-ghost" id="resetBtn" type="button">Reset</button>
+            <button class="cs-btn cs-btn-primary" id="saveBtn" type="button">Save Preset</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="cs-footer">
+        <label class="cs-pin-row">
+          <input type="checkbox" id="pinToggle" />
+          <span>Always use this setting on <strong id="pinDomain">this site</strong></span>
+        </label>
+      </footer>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
