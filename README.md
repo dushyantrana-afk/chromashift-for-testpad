@@ -5,6 +5,19 @@ Built by [Dushyant Rana (@dushyantrana-afk)](https://github.com/dushyantrana-afk
 
 ---
 
+## Screenshots
+
+### Course View & Popup Controls
+![ChromaShift popup on TestPad course modules page](./assets/course-popup.png)
+
+### Dashboard & Expanded Palette Studio
+![ChromaShift Palette Studio with Cyberpunk preset on TestPad dashboard](./assets/dashboard-studio.jpg)
+
+### Coding Problem & Editor View
+![Themed TestPad C programming problem and code editor](./assets/editor-dark.jpg)
+
+---
+
 ## Features
 
 - **Zero-FOUC Theme Bootstrap** — Runs at `document_start` with a brief visibility gate so pages paint directly into your chosen theme instead of flashing bright white first.
@@ -93,7 +106,8 @@ chromashift/
 ├── popup.html        # Popup layout & controls
 ├── popup.css         # Design tokens, adaptive themes, spotlight borders & animations
 ├── popup.js          # Storage sync, live preview, ink wipe & interaction controllers
-└── icons/            # Extension icons (16, 32, 48, 128 px)
+├── icons/            # Extension icons (16, 32, 48, 128 px)
+└── assets/           # README screenshots
 ```
 
 ---
