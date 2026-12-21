@@ -1,111 +1,241 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
-<title>ChromaShift</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ChromaShift-for-testpad</title>
 <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
-  <div class="cs-app">
+  <div class="cs-app" id="csApp">
+    <!-- Ambient background texture + cursor spotlight -->
+    <div class="cs-bg-grid" aria-hidden="true"></div>
+    <div class="cs-bg-spotlight" aria-hidden="true"></div>
 
+    <!-- Header -->
     <header class="cs-header">
       <div class="cs-brand">
-        <svg class="cs-logo" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="12" r="10" fill="url(#cs-logo-grad)"/>
-          <path d="M12 4a8 8 0 0 0 0 16 4 4 0 0 0 0-8 4 4 0 0 1 0-8Z" fill="rgba(255,255,255,0.35)"/>
-          <defs>
-            <linearGradient id="cs-logo-grad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#8b5cf6"/>
-              <stop offset="1" stop-color="#ec4899"/>
-            </linearGradient>
-          </defs>
-        </svg>
-        <span class="cs-title">ChromaShift</span>
+        <span class="cs-logo-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.8" opacity="0.9"/>
+            <path d="M12 2.5V21.5" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+            <path d="M12 5.5A6.5 6.5 0 0 0 12 18.5Z" fill="currentColor"/>
+            <circle cx="16.2" cy="12" r="2.2" fill="var(--cs-accent-dot)"/>
+          </svg>
+        </span>
+        <div class="cs-brand-copy">
+          <span class="cs-title">ChromaShift</span>
+          <span class="cs-version">testpad · v1.0.1</span>
+        </div>
       </div>
-      <label class="cs-switch" title="Global on/off">
-        <input type="checkbox" id="globalToggle" checked />
-        <span class="cs-switch-track"><span class="cs-switch-thumb"></span></span>
-      </label>
+
+      <div class="cs-header-actions">
+        <div class="cs-menu-anchor">
+          <button
+            class="cs-icon-btn"
+            id="moreMenuBtn"
+            type="button"
+            aria-label="More options"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="moreMenu"
+            title="Actions"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="6" cy="12" r="1.6" fill="currentColor"/>
+              <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+              <circle cx="18" cy="12" r="1.6" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <!-- Origin-aware floating menu -->
+          <div class="cs-origin-menu" id="moreMenu" role="menu" aria-hidden="true">
+            <button class="cs-menu-item" type="button" role="menuitem" id="menuCopyPalette">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy palette JSON</span>
+            </button>
+            <button class="cs-menu-item" type="button" role="menuitem" id="menuResetSliders">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>Reset sliders</span>
+            </button>
+            <button class="cs-menu-item" type="button" role="menuitem" id="menuReloadTab">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/>
+                <path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/>
+                <path d="M21 3v5h-5"/>
+                <path d="M3 21v-5h5"/>
+              </svg>
+              <span>Reload active tab</span>
+            </button>
+            <div class="cs-menu-sep" role="separator"></div>
+            <button class="cs-menu-item cs-menu-danger" type="button" role="menuitem" id="menuClearSite">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"/>
+                <path d="M8 6V4h8v2"/>
+                <path d="M19 6l-1 14H6L5 6"/>
+              </svg>
+              <span>Clear site override</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toggle Squash power switch -->
+        <label class="cs-switch" title="Global on/off">
+          <input type="checkbox" id="globalToggle" checked />
+          <span class="cs-switch-track">
+            <span class="cs-switch-thumb"></span>
+          </span>
+        </label>
+      </div>
     </header>
 
-    <div class="cs-domain-row">
-      <span class="cs-domain-pill" id="domainPill">—</span>
-      <span class="cs-status-pill" id="statusPill">Active</span>
+    <!-- Domain context bar -->
+    <div class="cs-card cs-domain-bar" data-spot>
+      <div class="cs-domain-info">
+        <span class="cs-status-dot" id="statusDot" aria-hidden="true"></span>
+        <span class="cs-domain-text" id="domainPill">—</span>
+      </div>
+      <span class="cs-status-badge" id="statusPill">Active</span>
     </div>
 
-    <div id="restrictedNotice" class="cs-restricted hidden">
-      This page doesn't allow extensions to change its appearance
-      (browser-internal or Web Store pages are off-limits).
+    <!-- Restricted page notice -->
+    <div id="restrictedNotice" class="cs-restricted hidden" role="status">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v4m0 4h.01"/>
+      </svg>
+      <span>Browser-internal and Web Store pages can't be modified by extensions.</span>
     </div>
 
+    <!-- Controls wrapper -->
     <div id="controlsWrap" class="cs-controls-wrap">
-      <nav class="cs-tabs" id="modeTabs" role="tablist">
-        <button class="cs-tab" data-mode="off" role="tab" aria-selected="false">Off</button>
-        <button class="cs-tab" data-mode="light" role="tab" aria-selected="false">Light</button>
-        <button class="cs-tab" data-mode="dark" role="tab" aria-selected="false">Dark</button>
-        <button class="cs-tab" data-mode="custom" role="tab" aria-selected="false">Custom</button>
+      <!-- Tap Pill Glide theme mode switcher -->
+      <nav class="cs-card cs-tabs" id="modeTabs" role="tablist" aria-label="Theme mode" data-spot>
+        <span class="cs-tab-pill" id="tabPill" aria-hidden="true"></span>
+        <button class="cs-tab" data-mode="off" role="tab" aria-selected="false" type="button">Off</button>
+        <button class="cs-tab" data-mode="light" role="tab" aria-selected="false" type="button">Light</button>
+        <button class="cs-tab" data-mode="dark" role="tab" aria-selected="false" type="button">Dark</button>
+        <button class="cs-tab" data-mode="custom" role="tab" aria-selected="false" type="button">Custom</button>
       </nav>
 
-      <section class="cs-section" id="presetSection">
-        <h3 class="cs-section-title">Presets</h3>
+      <!-- Presets card -->
+      <section class="cs-card cs-section" id="presetSection" data-spot>
+        <div class="cs-section-head">
+          <h3 class="cs-section-title">Presets</h3>
+          <span class="cs-section-meta" id="activePresetLabel">—</span>
+        </div>
         <div class="cs-swatch-grid" id="swatchGrid"></div>
       </section>
 
-      <section class="cs-section">
-        <button class="cs-collapsible-toggle" id="studioToggle" aria-expanded="false" aria-controls="studioPanel">
-          <span>Custom Palette Studio</span>
-          <svg class="cs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <!-- Origin-aware collapsible Custom Palette Studio -->
+      <section class="cs-card cs-section cs-studio-card" data-spot>
+        <button
+          class="cs-collapsible-toggle"
+          id="studioToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="studioCollapse"
+        >
+          <span class="cs-collapsible-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="18" x2="20" y2="18"/>
+              <circle cx="9" cy="6" r="2" fill="var(--cs-surface)"/>
+              <circle cx="15" cy="12" r="2" fill="var(--cs-surface)"/>
+              <circle cx="10" cy="18" r="2" fill="var(--cs-surface)"/>
+            </svg>
+            <span>Palette Studio</span>
+          </span>
+          <svg class="cs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </button>
 
-        <div class="cs-studio hidden" id="studioPanel">
-          <div class="cs-color-grid">
-            <label class="cs-color-field">
-              <span>Background</span>
-              <input type="color" id="colorBg" />
-            </label>
-            <label class="cs-color-field">
-              <span>Surface</span>
-              <input type="color" id="colorSurface" />
-            </label>
-            <label class="cs-color-field">
-              <span>Text</span>
-              <input type="color" id="colorText" />
-            </label>
-            <label class="cs-color-field">
-              <span>Accent</span>
-              <input type="color" id="colorAccent" />
-            </label>
-          </div>
+        <div class="cs-collapse" id="studioCollapse" aria-hidden="true">
+          <div class="cs-collapse-inner">
+            <div class="cs-studio" id="studioPanel">
+              <div class="cs-color-grid">
+                <label class="cs-color-field">
+                  <span class="cs-color-ring">
+                    <input type="color" id="colorBg" />
+                  </span>
+                  <span class="cs-color-name">Bg</span>
+                  <span class="cs-color-hex" id="hexBg">#18181b</span>
+                </label>
+                <label class="cs-color-field">
+                  <span class="cs-color-ring">
+                    <input type="color" id="colorSurface" />
+                  </span>
+                  <span class="cs-color-name">Surface</span>
+                  <span class="cs-color-hex" id="hexSurface">#27272a</span>
+                </label>
+                <label class="cs-color-field">
+                  <span class="cs-color-ring">
+                    <input type="color" id="colorText" />
+                  </span>
+                  <span class="cs-color-name">Text</span>
+                  <span class="cs-color-hex" id="hexText">#e4e4e7</span>
+                </label>
+                <label class="cs-color-field">
+                  <span class="cs-color-ring">
+                    <input type="color" id="colorAccent" />
+                  </span>
+                  <span class="cs-color-name">Accent</span>
+                  <span class="cs-color-hex" id="hexAccent">#8ab4f8</span>
+                </label>
+              </div>
 
-          <div class="cs-slider-group">
-            <label class="cs-slider">
-              <span>Brightness <em id="brightnessVal">100%</em></span>
-              <input type="range" id="brightnessSlider" min="50" max="150" value="100" />
-            </label>
-            <label class="cs-slider">
-              <span>Contrast <em id="contrastVal">100%</em></span>
-              <input type="range" id="contrastSlider" min="50" max="150" value="100" />
-            </label>
-            <label class="cs-slider">
-              <span>Sepia / Warmth <em id="warmthVal">0</em></span>
-              <input type="range" id="warmthSlider" min="-100" max="100" value="0" />
-            </label>
-          </div>
+              <div class="cs-divider"></div>
 
-          <div class="cs-studio-actions">
-            <button class="cs-btn cs-btn-ghost" id="resetBtn" type="button">Reset</button>
-            <button class="cs-btn cs-btn-primary" id="saveBtn" type="button">Save Preset</button>
+              <div class="cs-slider-group">
+                <label class="cs-slider">
+                  <span class="cs-slider-head"><span>Brightness</span><em id="brightnessVal">100%</em></span>
+                  <input type="range" id="brightnessSlider" min="50" max="150" value="100" />
+                </label>
+                <label class="cs-slider">
+                  <span class="cs-slider-head"><span>Contrast</span><em id="contrastVal">100%</em></span>
+                  <input type="range" id="contrastSlider" min="50" max="150" value="100" />
+                </label>
+                <label class="cs-slider">
+                  <span class="cs-slider-head"><span>Warmth</span><em id="warmthVal">0</em></span>
+                  <input type="range" id="warmthSlider" min="-100" max="100" value="0" />
+                </label>
+              </div>
+
+              <div class="cs-studio-actions">
+                <button class="cs-btn cs-btn-ghost" id="resetBtn" type="button">Reset</button>
+                <button class="cs-btn cs-btn-primary" id="saveBtn" type="button">Save Preset</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <footer class="cs-footer">
+      <!-- Footer pin row -->
+      <footer class="cs-card cs-footer" data-spot>
         <label class="cs-pin-row">
-          <input type="checkbox" id="pinToggle" />
-          <span>Always use this setting on <strong id="pinDomain">this site</strong></span>
+          <span class="cs-check">
+            <input type="checkbox" id="pinToggle" />
+            <span class="cs-check-box" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                <path d="M2.2 6.3l2.4 2.4L9.8 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </span>
+          <span class="cs-pin-text">Pin setting to <strong id="pinDomain">this site</strong></span>
         </label>
       </footer>
     </div>
+
+    <!-- Subtle inline toast for menu actions -->
+    <div class="cs-toast" id="csToast" role="status" aria-live="polite"></div>
   </div>
 
   <script src="popup.js"></script>
