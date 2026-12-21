@@ -1,5 +1,4 @@
 # ChromaShift-for-testpad
-
 A Manifest V3 browser extension for instant **Light**, **Dark**, **Preset**, and **Custom** page themes — with per-domain memory, live preview without reloading, and zero flash-of-unstyled-content (FOUC).
 
 Built by [Dushyant Rana (@dushyantrana-afk)](https://github.com/dushyantrana-afk).
