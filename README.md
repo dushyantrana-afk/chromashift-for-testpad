@@ -8,10 +8,10 @@ Built by [Dushyant Rana (@dushyantrana-afk)](https://github.com/dushyantrana-afk
 ## Screenshots
 
 ### Course View & Popup Controls
-![ChromaShift popup on TestPad course modules page](./assets/course-popup.png)
+![ChromaShift popup on TestPad course modules page](./assets/course-popup.jpg)
 
-### Dashboard & Expanded Palette Studio
-![ChromaShift Palette Studio with Cyberpunk preset on TestPad dashboard](./assets/dashboard-studio.jpg)
+### Coding Problem & Popup Controls
+![ChromaShift popup with Cyberpunk preset on coding problem](./assets/problem-popup.jpg)
 
 ### Coding Problem & Editor View
 ![Themed TestPad C programming problem and code editor](./assets/editor-dark.jpg)
